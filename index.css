@@ -1,0 +1,62 @@
+/* Fondo general estilo terminal */
+body {
+  background-color: #000000;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  padding: 40px;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Contenedor para simular cursor parpadeante */
+.input-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Input estilo DOS */
+.retro-input {
+  background-color: #0000aa;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  border: 2px solid #ffffff;
+  padding: 6px 10px;
+  width: 250px;
+  box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff;
+  outline: none;
+  caret-color: transparent; /* oculta el cursor moderno */
+}
+
+/* Cursor parpadeante simulado */
+.input-wrapper::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 16px;
+  background-color: #ffffff;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+
+.terminal p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.retro-input {
+  caret-color: #ffffff; /* cursor blanco */
+}
+
+
